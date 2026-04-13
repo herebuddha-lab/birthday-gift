@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+<title>Happy Birthday Roozee 🎉</title>
+
+<style>
+    body {
+        margin: 0;
+        font-family: 'Segoe UI', sans-serif;
+        background: linear-gradient(135deg, #ff9a9e, #fad0c4);
+        text-align: center;
+        color: white;
+        overflow: hidden;
+    }
+
+    .container {
+        position: relative;
+        top: 20vh;
+        padding: 20px;
+    }
+
+    h1 {
+        font-size: 2.2rem;
+        margin-bottom: 10px;
+    }
+
+    h2 {
+        font-size: 1.5rem;
+        margin-bottom: 20px;
+    }
+
+    p {
+        font-size: 1.1rem;
+        max-width: 600px;
+        margin: auto;
+        line-height: 1.6;
+    }
+
+    .heart {
+        font-size: 2rem;
+        animation: beat 1s infinite;
+    }
+
+    @keyframes beat {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.2); }
+        100% { transform: scale(1); }
+    }
+
+    canvas {
+        position: fixed;
+        top: 0;
+        left: 0;
+        pointer-events: none;
+    }
+
+    @media (max-width: 600px) {
+        h1 { font-size: 1.6rem; }
+        h2 { font-size: 1.2rem; }
+        p { font-size: 1rem; }
+    }
+</style>
+</head>
+
+<body>
+
+<canvas id="confetti"></canvas>
+
+<div class="container">
+    <h1>🎂 Happy Birthday Roozee Bhandari 🎂</h1>
+    <h2>DOB: 2061/01/01</h2>
+    <p>
+        Dear Roozee, <br><br>
+        On this special day, may your life be filled with happiness, success,
+        laughter, and endless beautiful moments. You are not only a sister but
+        a true friend and a blessing to everyone around you. <br><br>
+        May this year bring new opportunities, bright smiles, and all the
+        dreams you wish for. Stay amazing and keep shining always!
+    </p>
+    <div class="heart">❤️</div>
+</div>
+
+<script>
+// Confetti Animation
+const canvas = document.getElementById('confetti');
+const ctx = canvas.getContext('2d');
+
+canvas.width = window.innerWidth;
+canvas.height = window.innerHeight;
+
+let confetti = [];
+
+for (let i = 0; i < 150; i++) {
+    confetti.push({
+        x: Math.random() * canvas.width,
+        y: Math.random() * canvas.height,
+        r: Math.random() * 6 + 2,
+        d: Math.random() * 150,
+        color: "hsl(" + Math.random() * 360 + ", 100%, 50%)",
+        tilt: Math.floor(Math.random() * 10) - 10,
+    });
+}
+
+function draw() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    confetti.forEach((c) => {
+        ctx.beginPath();
+        ctx.fillStyle = c.color;
+        ctx.fillRect(c.x, c.y, c.r, c.r);
+    });
+    update();
+}
+
+function update() {
+    confetti.forEach((c) => {
+        c.y += Math.cos(c.d) + 1 + c.r / 2;
+        c.x += Math.sin(c.d);
+
+        if (c.y > canvas.height) {
+            c.x = Math.random() * canvas.width;
+            c.y = -10;
+        }
+    });
+}
+
+setInterval(draw, 20);
+
+window.addEventListener('resize', () => {
+    canvas.width = window.innerWidth;
+    canvas.height = window.innerHeight;
+});
+</script>
+
+</body>
+</html>
